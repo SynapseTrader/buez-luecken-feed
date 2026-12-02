@@ -1,0 +1,22 @@
+# buez Lücken-Feed
+
+Stündlich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für verbreitete Content-Management-Systeme (WordPress, Drupal, TYPO3, Joomla), erstellt von büez works für den Patch-Wache-Radar.
+
+- `feed.json` (Format `buez-luecken-feed/1`) enthält einen Zeitstempel (`erstellt`). Ab 6 Stunden Alter zeigt die Website ein gelbes Band.
+- Es sind nur öffentliche Daten. Hier liegen keine Geheimnisse und keine Angaben über einzelne Websites.
+
+## Quellen und Lizenzen
+
+- **CISA Known Exploited Vulnerabilities Catalog:** CC0 1.0. Ohne Billigung durch CISA oder DHS; es wird kein Logo verwendet.
+- **GitHub Advisory Database:** © GitHub, Inc., CC BY 4.0, über OSV.dev.
+- **Drupal Security Advisories:** Drupal Association, MIT, über OSV.dev.
+- Andere OSV-Quellen werden verworfen, insbesondere solche mit Lizenz ohne kommerzielle Nutzung oder ohne Bearbeitungen.
+
+- **Public Suffix List** (`public_suffix_list.dat`): Mozilla Public License 2.0, unverändert, Bezug nur von publicsuffix.org.
+
+## Wächter
+
+- Der Feed läuft stündlich (Minute 17), der Totmann stündlich versetzt (Minute 47).
+- Ist der Feed älter als 3 Stunden, öffnet der Totmann ein Issue. Ein zweiter, unabhängiger Wächter läuft ausserhalb von GitHub.
+
+Der Code in diesem Repo (Skripte, Workflow) gehört büez works.

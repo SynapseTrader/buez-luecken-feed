@@ -1,0 +1,37 @@
+name: feed
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Feed bauen
+        run: node scripts/patchwache-feed.mjs feed.json
+      - name: Public Suffix List aktualisieren (nur von publicsuffix.org, Kopf geprüft)
+        run: node scripts/psl-aktualisieren.mjs public_suffix_list.dat
+      - name: Committen
+        run: |
+          git config user.name "luecken-feed[bot]"
+          git config user.email "luecken-feed@users.noreply.github.com"
+          git add feed.json public_suffix_list.dat
+          git commit -qm "Feed $(date -u +%FT%TZ)" || true
+          git push -q
+      - name: Issue bei Fehler
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Feed rot – $(date -u +%F)" --body "Lauf ${{ github.run_id }} fehlgeschlagen." || true

@@ -1,0 +1,25 @@
+name: totmann
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Alter des Feeds prüfen (Alarm ab 3 h)
+        run: node scripts/patchwache-totmann.mjs feed.json 3
+      - name: Issue bei Alarm
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Totmann: Feed älter als 3 h – $(date -u +%F)" --body "Der Feed ist veraltet oder fehlt (Lauf ${{ github.run_id }})." || true
