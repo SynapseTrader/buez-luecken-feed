@@ -19,6 +19,6 @@ Stündlich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für 
 ## Wächter
 
 - Der Feed läuft stündlich (Minute 17), der Totmann stündlich versetzt (Minute 47).
-- Ist der Feed älter als 3 Stunden, öffnet der Totmann ein Issue. Ein zweiter, unabhängiger Wächter läuft ausserhalb von GitHub.
+- Ist der Feed älter als 3 Stunden oder sind die IANA- bzw. PSL-Datei älter als 3 Tage, öffnet der Totmann ein Issue. Ein zweiter, unabhängiger Wächter läuft ausserhalb von GitHub.
 
 Der Code in diesem Repo (Skripte, Workflow) gehört büez works.

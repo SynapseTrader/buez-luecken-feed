@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Alter des Feeds prüfen (Alarm ab 3 h)
+      - name: Alter von Feed (Alarm ab 3 h), IANA und PSL (Alarm ab 3 Tagen) prüfen
         run: node scripts/patchwache-totmann.mjs feed.json 3
       - name: Issue bei Alarm
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "Totmann: Feed älter als 3 h – $(date -u +%F)" --body "Der Feed ist veraltet oder fehlt (Lauf ${{ github.run_id }})." || true
+          gh issue create --title "Totmann: Feed, IANA oder PSL veraltet – $(date -u +%F)" --body "Feed älter als 3 h oder IANA/PSL älter als 3 Tage bzw. Stand in der Zukunft (Lauf ${{ github.run_id }})." || true
