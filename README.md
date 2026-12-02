@@ -14,6 +14,8 @@ Stündlich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für 
 
 - **Public Suffix List** (`public_suffix_list.dat`): Mozilla Public License 2.0, unverändert, Bezug nur von publicsuffix.org.
 
+- **IANA-Liste der Top-Level-Domains** (`tlds-alpha-by-domain.txt`): öffentliche Daten der IANA, Bezug nur von data.iana.org.
+
 ## Wächter
 
 - Der Feed läuft stündlich (Minute 17), der Totmann stündlich versetzt (Minute 47).

@@ -22,11 +22,13 @@ jobs:
         run: node scripts/patchwache-feed.mjs feed.json
       - name: Public Suffix List aktualisieren (nur von publicsuffix.org, Kopf geprüft)
         run: node scripts/psl-aktualisieren.mjs public_suffix_list.dat
+      - name: IANA-Liste der TLDs aktualisieren (nur von data.iana.org, Kopf geprüft)
+        run: node scripts/iana-aktualisieren.mjs tlds-alpha-by-domain.txt
       - name: Committen
         run: |
           git config user.name "luecken-feed[bot]"
           git config user.email "luecken-feed@users.noreply.github.com"
-          git add feed.json public_suffix_list.dat
+          git add feed.json public_suffix_list.dat tlds-alpha-by-domain.txt
           git commit -qm "Feed $(date -u +%FT%TZ)" || true
           git push -q
       - name: Issue bei Fehler
