@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: totmann
+  cancel-in-progress: false
 jobs:
   pruefen:
     runs-on: ubuntu-latest
@@ -15,11 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Alter von Feed (Alarm ab 3 h), IANA und PSL (Alarm ab 3 Tagen) prüfen
-        run: node scripts/patchwache-totmann.mjs feed.json 3
-      - name: Issue bei Alarm
+      - name: Alter von Feed (Alarm ab 24 h), IANA (über 3 Tage) und PSL (über 14 Tage) prüfen
+        run: node scripts/patchwache-totmann.mjs feed.json 24
+      - name: Bei Alarm höchstens ein offenes Ticket
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          TITEL: "Totmann: Feed, IANA oder PSL veraltet"
+          TEXT: "Der Feed ist 24 Stunden alt oder älter, die IANA-Liste älter als 3 Tage, die PSL älter als 14 Tage, oder ein Stand liegt in der Zukunft. Erster Lauf mit Alarm: ${{ github.run_id }}. Das Ticket schliesst sich selbst, sobald alles wieder frisch ist."
         run: |
-          gh issue create --title "Totmann: Feed, IANA oder PSL veraltet – $(date -u +%F)" --body "Feed älter als 3 h oder IANA/PSL älter als 3 Tage bzw. Stand in der Zukunft (Lauf ${{ github.run_id }})." || true
+          offen=$(gh issue list --state open --limit 1000 --json number,title,author --jq '[.[] | select(.title == env.TITEL and .author.is_bot)] | length')
+          if [ "$offen" = "0" ]; then gh issue create --title "$TITEL" --body "$TEXT"; else echo "Ticket ist schon offen"; fi
+      - name: Bei Grün das eigene Ticket schliessen
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITEL: "Totmann: Feed, IANA oder PSL veraltet"
+        run: |
+          nummern=$(gh issue list --state open --limit 1000 --json number,title,author --jq '.[] | select(.title == env.TITEL and .author.is_bot) | .number')
+          for n in $nummern; do gh issue close "$n" --comment "Wieder in Ordnung (Lauf ${{ github.run_id }})."; done

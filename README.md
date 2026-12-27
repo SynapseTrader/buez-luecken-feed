@@ -1,6 +1,6 @@
 # buez Lücken-Feed
 
-Stündlich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für verbreitete Content-Management-Systeme (WordPress, Drupal, TYPO3, Joomla), erstellt von büez works für den Patch-Wache-Radar.
+Mehrmals täglich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für verbreitete Content-Management-Systeme (WordPress, Drupal, TYPO3, Joomla), erstellt von büez works für den Patch-Wache-Radar.
 
 - `feed.json` (Format `buez-luecken-feed/1`) enthält einen Zeitstempel (`erstellt`). Ab 6 Stunden Alter zeigt die Website ein gelbes Band.
 - Es sind nur öffentliche Daten. Hier liegen keine Geheimnisse und keine Angaben über einzelne Websites.
@@ -18,7 +18,7 @@ Stündlich aktualisierter, öffentlicher Feed bekannter Sicherheitslücken für 
 
 ## Wächter
 
-- Der Feed läuft stündlich (Minute 17), der Totmann stündlich versetzt (Minute 47).
-- Ist der Feed älter als 3 Stunden oder sind die IANA- bzw. PSL-Datei älter als 3 Tage, öffnet der Totmann ein Issue. Ein zweiter, unabhängiger Wächter läuft ausserhalb von GitHub.
+- Feed und Totmann sind stündlich geplant. GitHub startet geplante Läufe seltener, gemessen im Dezember 2026 meist alle 6 Stunden, höchstens nach 18 Stunden.
+- Ist der Feed 24 Stunden alt, die IANA-Liste älter als 3 Tage oder die PSL älter als 14 Tage, öffnet der Totmann ein Issue. Es ist immer höchstens eines offen, und es schliesst sich selbst. Ein zweiter, unabhängiger Wächter läuft ausserhalb von GitHub.
 
 Der Code in diesem Repo (Skripte, Workflow) gehört büez works.
